@@ -1,1 +1,18 @@
+# Vim
 plugged
+.netrwhist
+*.swp
+*.swo
+
+# Chezmoi
+.chezmoi*
+.chezmoiexternal.toml
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Editor
+.idea
+.vscode
+*.log

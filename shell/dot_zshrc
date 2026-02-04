@@ -1,0 +1,54 @@
+# Zsh Main Configuration
+# Entry point for zsh configuration, sources all modules
+
+# ===============================
+# Module Sourcing
+# ===============================
+# Source each module if it exists
+for module in aliases exports keybindings prompt; do
+    module_path="${HOME}/.dotfiles/shell/zsh/${module}.zsh"
+    if [[ -f "$module_path" ]]; then
+        source "$module_path"
+    fi
+done
+
+# ===============================
+# History Configuration
+# ===============================
+HISTFILE="${HOME}/.zsh_history"
+HISTSIZE=10000
+SAVEHIST=10000
+setopt HIST_IGNORE_ALL_DUPS
+setopt HIST_REDUCE_BLANKS
+
+# ===============================
+# Zsh Options
+# ===============================
+setopt AUTO_CD
+setopt EXTENDED_GLOB
+setopt NOMATCH
+
+# ===============================
+# Completion
+# ===============================
+autoload -Uz compinit
+compinit
+zstyle ':completion:*' menu select
+zstyle ':completion:*' matcher-list 'm:{a-z}={A-Z}'
+
+# ===============================
+# Key Settings
+# ===============================
+bindkey -e
+
+# ===============================
+# Colors
+# ===============================
+autoload -Uz colors
+colors
+
+# ===============================
+# Misc
+# ===============================
+# Don't beep on errors
+setopt NO_BEEP

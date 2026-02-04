@@ -1,0 +1,33 @@
+[import]
+# Theme configuration
+theme = "catppuccin-mocha"
+
+[window]
+# decorations = "Full"
+# opacity = 0.9
+# dynamic_title = true
+
+[window.dimensions]
+columns = 100
+lines = 40
+
+[font]
+size = 14
+# normal = "JetBrainsMono Nerd Font"
+# bold = "JetBrainsMono Nerd Font"
+# italic = "JetBrainsMono Nerd Font"
+
+[font.offset]
+x = 0
+y = 0
+
+[scrolling]
+# multiplier = 3
+
+[cursor]
+# style = "Block"
+# blinking = "Off"
+
+[shell]
+# program = "/bin/zsh"
+# args = ["--login"]
