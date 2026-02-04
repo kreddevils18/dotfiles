@@ -1,10 +1,12 @@
 [import]
-# Theme configuration
 theme = "catppuccin-mocha"
+# Note: Ensure catppuccin-mocha theme file exists at:
+# ~/.config/alacritty/themes/catppuccin-mocha.toml
 
 [window]
 # decorations = "Full"
-# opacity = 0.9
+opacity = 0.8
+blur = true
 # dynamic_title = true
 
 [window.dimensions]
@@ -12,7 +14,7 @@ columns = 100
 lines = 40
 
 [font]
-size = 14
+size = 18
 # normal = "JetBrainsMono Nerd Font"
 # bold = "JetBrainsMono Nerd Font"
 # italic = "JetBrainsMono Nerd Font"

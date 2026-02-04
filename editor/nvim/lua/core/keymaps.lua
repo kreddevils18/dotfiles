@@ -24,13 +24,16 @@ keymap.set("n", "<leader>sx", ":close<CR>")
 keymap.set("n", "<leader>e", ":NvimTreeToggle<CR>")
 
 -- telescope
-local builtin = require('telescope.builtin')
-
-vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
-vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
-vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
-vim.keymap.set('n', '<leader>fh', builtin.help_tags, {})
-vim.keymap.set('n', '<leader>fx', builtin.treesitter, {})
+local telescope_ok, builtin = pcall(require, 'telescope.builtin')
+if not telescope_ok then
+  vim.notify("Telescope not installed or failed to load", vim.log.levels.WARN)
+else
+  vim.keymap.set('n', '<leader>ff', builtin.find_files, {})
+  vim.keymap.set('n', '<leader>fg', builtin.live_grep, {})
+  vim.keymap.set('n', '<leader>fb', builtin.buffers, {})
+  vim.keymap.set('n', '<leader>fh', builtin.help_tags, {})
+  vim.keymap.set('n', '<leader>fx', builtin.treesitter, {})
+end
 
 -- barbar
 local map = vim.api.nvim_set_keymap

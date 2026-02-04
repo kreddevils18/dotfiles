@@ -1,16 +1,25 @@
-require("plugins.setup")
-require("core.options")
-require("core.keymaps")
-require("plugins.colorscheme")
-require("plugins.lualine")
-require("plugins.autopairs")
-require("plugins.nvim-tree")
-require("plugins.mason")
-require("plugins.gitsigns")
-require("plugins.fuzzy_telescope")
-require("plugins.nvim-cmp")
-require("plugins.nvim-treesitter")
-require("plugins.comment")
-require("plugins.null-ls")
-require("plugins.lsp.mason-lspconfig")
+-- Safe require with error handling
+local function safe_require(mod)
+  local ok, err = pcall(require, mod)
+  if not ok then
+    vim.notify("Failed to load: " .. mod .. "\n" .. err, vim.log.levels.ERROR)
+  end
+  return ok
+end
+
+safe_require("plugins.setup")
+safe_require("core.options")
+safe_require("core.keymaps")
+safe_require("plugins.colorscheme")
+safe_require("plugins.lualine")
+safe_require("plugins.autopairs")
+safe_require("plugins.nvim-tree")
+safe_require("plugins.mason")
+safe_require("plugins.gitsigns")
+safe_require("plugins.fuzzy_telescope")
+safe_require("plugins.nvim-cmp")
+safe_require("plugins.nvim-treesitter")
+safe_require("plugins.comment")
+safe_require("plugins.null-ls")
+safe_require("plugins.lsp.mason-lspconfig")
 

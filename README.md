@@ -1,104 +1,158 @@
-# Dotfiles Project Overview
+# Dotfiles Project
 
-## Description
-Personal dotfiles managed with [chezmoi](https://www.chezmoi.io/), a dotfile manager that provides:
-- Declarative configuration
-- Password manager integration
-- Cross-platform support
-- Git-based version control
+Personal development environment configuration managed with [chezmoi](https://www.chezmoi.io/).
 
-## Structure
+## Overview
+
+| Aspect | Details |
+|--------|---------|
+| Manager | chezmoi |
+| Shell | zsh |
+| Editor | Neovim, Vim |
+| Terminal | Alacritty |
+| Platform | macOS |
+
+## Directory Structure
 
 ```
 dotfiles/
 ├── docs/                  # Documentation
-├── shell/                # Shell configurations (zsh)
-├── editor/                # Editor configs (vim, nvim)
-├── terminal/              # Terminal configs (Alacritty, iTerm2)
-├── system/                # System-wide configs
-├── scripts/               # Utility scripts
-└── .chezmoiignore        # chezmoi ignore patterns
+├── shell/                 # Shell configurations
+│   ├── dot_zshrc          # Main zsh entry point
+│   └── zsh/               # Zsh modules
+│       ├── aliases.zsh    # Command aliases
+│       ├── exports.zsh    # Environment variables
+│       ├── keybindings.zsh # Key bindings
+│       └── prompt.zsh     # Prompt configuration
+├── editor/                # Editor configurations
+│   ├── vim/               # Vim configs
+│   └── nvim/              # Neovim configs
+│       ├── init.lua       # Entry point
+│       ├── lua/
+│       │   ├── core/      # Core settings
+│       │   └── plugins/   # Plugin configs
+│       └── plugin/        # Compiled plugins
+├── terminal/              # Terminal configs
+│   └── alacritty/
+├── system/               # System configs
+│   ├── dot_gitconfig      # Git configuration
+│   ├── dot_tmux.conf      # Tmux configuration
+│   ├── executable_dot_skhdrc  # skhd hotkeys
+│   └── executable_dot_yabairc  # yabai window manager
+├── scripts/              # Utility scripts
+│   ├── install-dotfiles.sh
+│   └── sync-dotfiles.sh
+├── .chezmoiignore        # chezmoi ignore patterns
+└── .gitignore
 ```
 
 ## Quick Start
 
 ### Prerequisites
-- [chezmoi](https://www.chezmoi.io/install)
+
+- chezmoi
 - Git
-- Zsh (default shell)
+- zsh
+- Homebrew (macOS)
 
 ### Installation
 
 ```bash
-# Clone the repository
-git clone https://github.com/yourusername/dotfiles.git $HOME/.local/share/chezmoi
+# Run the installation script
+zsh scripts/install-dotfiles.sh
+```
 
-# Initialize chezmoi
+Or manually:
+
+```bash
+# Clone and initialize
+git clone https://github.com/kreddevils18/dotfiles.git $HOME/.local/share/chezmoi
 chezmoi init
-
-# Apply configurations
 chezmoi apply
 ```
 
 ## Shell Configuration
 
-### Zsh Setup
-Zsh configuration is modularized:
-- `shell/dot_zshrc` - Main entry point
-- `shell/zsh/aliases.zsh` - Custom aliases
-- `shell/zsh/exports.zsh` - Environment variables
-- `shell/zsh/keybindings.zsh` - Key bindings
-- `shell/zsh/prompt.zsh` - Prompt configuration
+Modular zsh setup with dynamic module sourcing:
+
+| Module | Purpose |
+|--------|---------|
+| `dot_zshrc` | Entry point, sources all modules |
+| `aliases.zsh` | Command shortcuts (ls, git, vim, tmux) |
+| `exports.zsh` | Editor, PATH, and environment settings |
+| `keybindings.zsh` | Custom zsh key bindings |
+| `prompt.zsh` | Custom prompt with git status |
+
+Key features:
+- eza as modern `ls` replacement (when available)
+- vi-mode keybindings
+- History deduplication
+- Enhanced completion
 
 ## Editor Configuration
 
 ### Neovim
-Located in `editor/nvim/`:
-- `init.lua` - Entry point
-- `lua/` - Plugin configurations
-- `plugin/` - Plugin compiled settings
+
+Plugin-based configuration using Packer:
+
+| Plugin | Purpose |
+|--------|---------|
+| nvim-cmp | Autocompletion |
+| LSP/mason-lspconfig | Language server support |
+| nvim-treesitter | Syntax highlighting |
+| nvim-tree | File explorer |
+| gitsigns | Git integration |
+| telescope | Fuzzy finder |
+| lualine | Status line |
+| barbar | Tab bar |
+| comment | Comment toggling |
 
 ### Vim
-Located in `editor/vim/`:
-- `dot_vimrc` - Main vim configuration
 
-## Terminal Configuration
-
-### Alacritty
-Located in `terminal/alacritty/`:
-- `dot_alacritty.toml` - Alacritty configuration
-
-### iTerm2
-Located in `terminal/iterm2/`:
-- Import instructions in setup guide
+Minimal vim configuration in `editor/vim/dot_vimrc`.
 
 ## System Configuration
 
-### Included Configs
-- `system/dot_gitconfig` - Git configuration
-- `system/dot_tmux.conf` - Tmux configuration
-- `system/executable_dot_skhdrc` - skhd hotkey daemon
-- `system/executable_dot_yabairc` - yabai window manager
+| Config | Purpose |
+|--------|---------|
+| `dot_gitconfig` | Git user, aliases, and settings |
+| `dot_tmux.conf` | Tmux prefix, panes, mouse, plugins |
+| `dot_skhdrc` | Hotkey daemon for macOS |
+| `dot_yabairc` | Window manager configuration |
+
+## Terminal
+
+Alacritty configuration with:
+- 256-color support
+- Custom font settings
+- Window dimensions
 
 ## Maintenance
 
 ### Sync Changes
+
 ```bash
-# Apply changes to home directory
+# Apply local changes to chezmoi source
+chezmoi add ~/.config/file
+
+# Apply chezmoi to home directory
 chezmoi apply
 
-# Commit changes to repository
+# Push to repository
 git add .
 git commit -m "describe changes"
 git push
 ```
 
-### Add New Dotfile
+### Testing
+
 ```bash
-chezmoi add ~/.config/newfile
+# Test shell changes without applying
+zsh -c 'source ~/.dotfiles/shell/dot_zshrc'
 ```
 
-### Edit Existing Dotfile
-```bash
-chezmoi edit ~/.vimrc
-```
+## Resources
+
+- [chezmoi documentation](https://www.chezmoi.io/)
+- [Neovim documentation](https://neovim.io/)
+- [Tmux documentation](https://tmux.github.io/)

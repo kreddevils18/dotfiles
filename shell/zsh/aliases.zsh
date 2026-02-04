@@ -11,6 +11,18 @@ alias lh='ls -lh'
 alias ld='ls -ld'
 
 # ===============================
+# eza (modern ls replacement)
+# ===============================
+if command -v eza &> /dev/null; then
+    alias ll='eza -la --icons --color=always'
+    alias l='eza -la --icons --color=always'
+    alias la='eza -a --icons --color=always'
+    alias lh='eza -lh --icons --color=always'
+    alias ld='eza -ld --icons --color=always'
+    alias lt='eza --tree --icons --color=always'
+fi
+
+# ===============================
 # Navigation Shortcuts
 # ===============================
 alias ..='cd ..'

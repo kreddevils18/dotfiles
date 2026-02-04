@@ -35,15 +35,6 @@ return require('packer').startup(function(use)
     end,
   })
 
-    -- treesitter configuration
-  use({
-    "nvim-treesitter/nvim-treesitter",
-    run = function()
-      local ts_update = require("nvim-treesitter.install").update({ with_sync = true })
-      ts_update()
-    end,
-  })
-
   -- auto colosing
   use("windwp/nvim-autopairs")
   use({ "windwp/nvim-ts-autotag", after = "nvim-treesitter" }) 
@@ -72,7 +63,7 @@ return require('packer').startup(function(use)
 
   -- go
 
-  if packer_boostrap then
+  if packer_bootstrap then
     require("packer").sync()
   end
 end)

@@ -1,44 +1,65 @@
 # Zsh Prompt Configuration
-# Custom prompt setup
+# Powerlevel10k (p10k) theme setup
 
 # ===============================
-# Colors
+# Install p10k if not installed
 # ===============================
-autoload -Uz colors
-colors
-
-# ===============================
-# Prompt Symbols
-# ===============================
-# Exit code symbol
-local exit_code="%(?..%{$fg[red]%}%? ↵%{$reset_color%})"
-
-# Git branch indicator (if in git repo)
-local git_branch='$(git branch --show-current 2>/dev/null | sed "s/.*/ (%s)/")'
-
-# ===============================
-# Right Prompt (Time)
-# ===============================
-RPROMPT='%D{%H:%M}'
-
-# ===============================
-# Left Prompt
-# ===============================
-# Format: [user@host path]%
-# Green for normal user, red for root
-if [[ $UID -eq 0 ]]; then
-    PROMPT='%{$fg[red]%}%n@%m%{$reset_color%} %{$fg[blue]%}%~%{$reset_color%}%# '
-else
-    PROMPT='%{$fg[green]%}%n@%m%{$reset_color%} %{$fg[blue]%}%~%{$reset_color%}%# '
+if [[ ! -d "${HOME}/.powerlevel10k" ]]; then
+    echo "Installing Powerlevel10k..."
+    if command -v git &> /dev/null; then
+        git clone --depth=1 https://github.com/romkatv/powerlevel10k.git "${HOME}/.powerlevel10k" || {
+            echo "Error: Failed to clone Powerlevel10k. Please install manually."
+        }
+    else
+        echo "Error: git is not installed. Please install git first."
+    fi
 fi
 
 # ===============================
-# Secondary Prompt (Continuation)
+# Source p10k
 # ===============================
-PROMPT2='%_> '
+source "${HOME}/.powerlevel10k/powerlevel10k.zsh-theme"
 
 # ===============================
-# Right Prompt (when using RPROMPT)
+# p10k Configuration
 # ===============================
-# Uncomment for alternate right-side info
-# RPROMPT='${git_branch}${exit_code}'
+# To customize your p10k prompt, run: p10k configure
+# Or edit ~/.p10k.zsh
+
+# Powerline style for instant prompt (run once: p10k instant)
+ZSH_THEME="powerlevel10k/powerlevel10k"
+
+# ===============================
+# Install zsh-syntax-highlighting if not installed
+# ===============================
+if [[ ! -d "${HOME}/.zsh/zsh-syntax-highlighting" ]]; then
+    echo "Installing zsh-syntax-highlighting..."
+    if command -v git &> /dev/null; then
+        git clone --depth=1 https://github.com/zsh-users/zsh-syntax-highlighting.git "${HOME}/.zsh/zsh-syntax-highlighting" || {
+            echo "Error: Failed to clone zsh-syntax-highlighting. Please install manually."
+        }
+    else
+        echo "Error: git is not installed. Please install git first."
+    fi
+fi
+
+# ===============================
+# Source zsh-syntax-highlighting
+# ===============================
+source "${HOME}/.zsh/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh"
+
+# Disable default p10k configuration to use custom
+# typeset -g POWERLEVEL9K_LEFT_PROMPT_ELEMENTS=(
+#   os_icon
+#   dir
+#   vcs
+#   newline
+#   prompt_char
+# )
+# typeset -g POWERLEVEL9K_RIGHT_PROMPT_ELEMENTS=(
+#   status
+#   background_jobs
+#   command_execution_time
+#   load
+#   newline
+# )
